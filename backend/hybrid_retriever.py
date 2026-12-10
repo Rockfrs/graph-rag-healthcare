@@ -335,6 +335,25 @@ class HybridRetriever:
                     else:
                         for t in relevant[:5]:
                             answer_parts.append(f"  • {t['subject_label']} —[{t['predicate']}]→ {t['object_label']}")
+                elif question_type == "association":
+                    associations = [t for t in relevant if t["predicate"] == "ASSOCIATED_WITH"]
+                    if associations:
+                        for t in associations[:5]:
+                            answer_parts.append(f"- {t['subject_label']} is associated with {t['object_label']}.")
+                    else:
+                        for t in relevant[:5]:
+                            answer_parts.append(f"  • {t['subject_label']} —[{t['predicate']}]→ {t['object_label']}")
+                elif question_type == "metabolism":
+                    metabolisms = [t for t in relevant if t["predicate"] in ("METABOLIZED_BY", "TARGETS", "INHIBITS", "ACTIVATES")]
+                    if metabolisms:
+                        pred_labels = {"METABOLIZED_BY": "is metabolized by", "TARGETS": "targets",
+                                      "INHIBITS": "inhibits", "ACTIVATES": "activates"}
+                        for t in metabolisms[:5]:
+                            pred_label = pred_labels.get(t["predicate"], t["predicate"].lower().replace("_", " "))
+                            answer_parts.append(f"- {t['subject_label']} {pred_label} {t['object_label']}.")
+                    else:
+                        for t in relevant[:5]:
+                            answer_parts.append(f"  • {t['subject_label']} —[{t['predicate']}]→ {t['object_label']}")
                 else:
                     for t in relevant[:5]:
                         answer_parts.append(f"- {t['subject_label']} —[{t['predicate'].lower().replace('_', ' ')}]→ {t['object_label']}")
@@ -720,6 +739,27 @@ ANSWER:
                         )
                 else:
                     answer_parts.append("**Answer:** No metabolism or enzyme interaction information found in the knowledge graph.")
+        elif question_type == "causation":
+            causes = [t for t in relevant_triples if t["predicate"] in ("CAUSES_SIDE_EFFECT",)]
+            if causes:
+                answer_parts.append("**Answer:**")
+                for t in causes[:5]:
+                    answer_parts.append(
+                        f"- {t['subject_label']} can lead to {t['object_label']}, "
+                        f"which may result in adverse outcomes."
+                    )
+            else:
+                answer_parts.append("**Answer:** No causal relationship information found in the knowledge graph.")
+        elif question_type == "prevention":
+            prevents = [t for t in relevant_triples if t["predicate"] in ("TREATS",)]
+            if prevents:
+                answer_parts.append("**Answer:**")
+                for t in prevents[:5]:
+                    answer_parts.append(
+                        f"- {t['subject_label']} may help prevent {t['object_label']}."
+                    )
+            else:
+                answer_parts.append("**Answer:** No prevention information found in the knowledge graph.")
         else:
             # Generic answer
             answer_parts.append("**Answer:** Based on the knowledge graph traversal:")

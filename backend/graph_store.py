@@ -609,7 +609,21 @@ class GraphStore:
         # Shortest path statistics
         try:
             if self.graph.number_of_nodes() > 0:
-                avg_shortest_path = nx.average_shortest_path_length(self.graph)
+                # Use undirected graph for shortest path (works on disconnected graphs)
+                undirected = self.graph.to_undirected()
+                if nx.is_weakly_connected(self.graph.to_undirected()):
+                    avg_shortest_path = nx.average_shortest_path_length(undirected)
+                else:
+                    # For disconnected graphs, compute average across connected components
+                    components = [c for c in nx.connected_components(undirected) if len(c) > 1]
+                    if components:
+                        path_lengths = [
+                            nx.average_shortest_path_length(undirected.subgraph(c))
+                            for c in components
+                        ]
+                        avg_shortest_path = sum(path_lengths) / len(path_lengths)
+                    else:
+                        avg_shortest_path = 0
             else:
                 avg_shortest_path = 0
         except Exception:
