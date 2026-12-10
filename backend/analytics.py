@@ -233,7 +233,7 @@ class AnalyticsExporter:
                 "answer": graph_result.answer,
                 "confidence": graph_result.confidence,
                 "num_triples": len(graph_result.retrieved_triples),
-                "num_paths": len(graph_result.metadata.get("matched_entities", [])),
+                "num_paths": graph_result.metadata.get("num_paths", 0),
                 "execution_time": round(graph_result.execution_time, 4),
                 "retrieved_triples": graph_result.retrieved_triples[:5],
                 "matching_entities": graph_result.metadata.get("matched_entities", []),

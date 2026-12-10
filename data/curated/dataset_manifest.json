@@ -1,7 +1,7 @@
 {
   "dataset_name": "GraphRAG Healthcare Dataset",
   "domain": "Healthcare & Clinical Trials",
-  "created_at": "2026-12-10T15:37:20.047612",
+  "created_at": "2026-12-10T15:38:43.775090",
   "total_files": 10,
   "file_types": {
     "long_pdf": 1,

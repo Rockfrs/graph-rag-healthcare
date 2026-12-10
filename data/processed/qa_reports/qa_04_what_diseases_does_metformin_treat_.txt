@@ -1,0 +1,107 @@
+======================================================================
+Q&A COMPARISON REPORT: Vector RAG vs Graph RAG
+Query: What diseases does metformin treat?
+Timestamp: 2026-12-10T15:38:46.286735
+======================================================================
+
+VECTOR-ONLY RAG
+----------------------------------------
+  Confidence: 0.4000
+  Chunks Retrieved: 5
+  Execution Time: 0.0486s
+  Answer:
+  Based on vector similarity search (TF-IDF + FAISS):
+
+- aspirin is used to treat diabetes.
+- aspirin is used to treat hypertension.
+- aspirin is used to treat cardiovascular_disease.
+- aspirin is used to treat cardiovascular_disease_management.
+- aspirin_therapy is used to treat diabetes.
+  Reasoning:
+    Vector Search (TF-IDF + FAISS)
+    Query: What diseases does metformin treat?
+    Chunks retrieved: 15
+    
+      [1] (score: 0.2698) Conclusions:
+    CardioGuard, a novel dual-action ARB/SGLT2 inhibitor, significantly
+    reduced the risk of major cardiovascular events in patients with
+    type 2 diabetes and high cardiovascular risk. These fi...
+      [2] (score: 0.1968) Clinical Practice Guideline Summary: Management of Type 2 Diabetes
+    with Comorbid Cardiovascular Disease
+    
+    Source: American Diabetes Association (ADA) Standards of Care 2024
+    Last Updated: October 2024
+    
+    ...
+      [3] (score: 0.0735) PHASE III CLINICAL TRIAL REPORT: CARDIOGUARD
+    2 Diabetes. N Engl J Med. 2015;373(22):2117-2129. 2. Neal B, et al. Canagliflozin and Cardiovascular and Renal Outcomes
+    in Type 2 Diabetes. N Engl J Med. 2...
+      [4] (score: 0.0000) TYPE 2 DIABETES MELLITUS - WHO DISEASE FACT SHEET
+    hy weight
+    - Engage in regular physical activity (150+ minutes/week)
+    - Eat a healthy diet (low in processed foods, high in fiber)
+    - Avoid tobacco use
+    -...
+      [5] (score: 0.0000) Genetic variants
+    in CYP2C9 (such as the *2 and *3 alleles) are associated with
+    reduced metabolism and higher warfarin dose requirements. STORAGE AND HANDLING
+    Store at 20-25 degrees Celsius (68-77 degr...
+    
+
+GRAPH RAG (Multi-hop)
+----------------------------------------
+  Confidence: 0.6000
+  Triples Retrieved: 4
+  Matching Entities: ['metformin']
+  Execution Time: 0.0050s
+  Answer:
+  **Answer:**
+- metformin is used to treat Diabetes.
+- metformin is used to treat stroke.
+- metformin is used to treat myocardial infarction.
+
+**Reasoning Path:**
+  Path 1: metformin →[TREATS]→ Diabetes
+  Path 2: metformin →[TREATS]→ stroke
+  Path 3: metformin →[TREATS]→ myocardial infarction
+  Path 4: metformin →[INTERACTS_WITH]→ SGLT2 inhibitors
+
+**Supporting Evidence:**
+- Evidence: "Glycemic Control
+- Target HbA1c < 7% for most patients (individualized)
+- Target HbA1c < 8% for patients with history of severe hypoglycemia
+- Metform..."
+- Evidence: "While metformin is the standard
+first-line therapy for diabetes management, additional cardiovascular
+protection is often needed...."
+- Evidence: "The individual components of the primary endpoint were:
+- Cardiovascular death: 2.1% (CardioGuard) vs. 2.5% (placebo)
+(hazard ratio 0.82; 95% CI, 0.68..."
+
+*Source: Multi-hop traversal of 4 connected triples across 4 reasoning paths in the knowledge graph.*
+  Reasoning:
+    Graph RAG Multi-Hop Reasoning
+    Query: What diseases does metformin treat?
+    Query entities found: metformin
+    Matched graph entities: metformin
+    Paths found: 4
+    Triples retrieved: 4
+    
+    Reasoning Path 1:
+      metformin --[TREATS]--> Diabetes (confidence: 0.60)
+    
+    Reasoning Path 2:
+      metformin --[TREATS]--> stroke (confidence: 0.60)
+    
+    Reasoning Path 3:
+      metformin --[TREATS]--> myocardial infarction (confidence: 0.60)
+    
+    Reasoning Path 4:
+      metformin --[INTERACTS_WITH]--> SGLT2 inhibitors (confidence: 0.60)
+    
+
+COMPARISON SUMMARY
+----------------------------------------
+  Vector RAG retrieved 5 text chunks
+  Graph RAG retrieved 4 triples from 5 chunks
+  Graph RAG enabled multi-hop reasoning across disconnected documents

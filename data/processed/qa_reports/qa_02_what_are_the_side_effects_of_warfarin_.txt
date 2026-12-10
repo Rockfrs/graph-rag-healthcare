@@ -1,0 +1,131 @@
+======================================================================
+Q&A COMPARISON REPORT: Vector RAG vs Graph RAG
+Query: What are the side effects of warfarin?
+Timestamp: 2026-12-10T15:38:46.174865
+======================================================================
+
+VECTOR-ONLY RAG
+----------------------------------------
+  Confidence: 0.6286
+  Chunks Retrieved: 5
+  Execution Time: 0.0181s
+  Answer:
+  Based on vector similarity search (TF-IDF + FAISS):
+
+
+Most relevant document context:
+Genetic variants
+in CYP2C9 (such as the *2 and *3 alleles) are associated with
+reduced metabolism and higher warfarin dose requirements. STORAGE AND HANDLING
+Store at 20-25 degrees Celsius (68-77 degrees Fahrenheit). Keep container tightly closed. Protect from light and moisture. Keep out of reach of children.
+  Reasoning:
+    Vector Search (TF-IDF + FAISS)
+    Query: What are the side effects of warfarin?
+    Chunks retrieved: 15
+    
+      [1] (score: 1.0000) Genetic variants
+    in CYP2C9 (such as the *2 and *3 alleles) are associated with
+    reduced metabolism and higher warfarin dose requirements. STORAGE AND HANDLING
+    Store at 20-25 degrees Celsius (68-77 degr...
+      [2] (score: 0.9223) WARFARIN SODIUM - FDA DRUG FACT SHEET
+    ction site
+    - Allergic reactions (rash, urticaria)
+    - Dizziness
+    - nausea
+    Less common but serious:
+    - Purple toe syndrome
+    - Eye symptoms (blurred vision, diplopia)
+    - ...
+      [3] (score: 0.6288) Ultra-rapid metabolizers (UM): Multiple copies of CYP2D6 gene (>20% of some populations)
+    
+    Slide 4: Clinical Implications
+    Poor metabolizers taking codeine will not experience pain relief because
+    the dr...
+      [4] (score: 0.5404) DRUG INTERACTION PATHWAY DIAGRAM
+    
+    Central: Warfarin (Anticoagulant)
+      |
+      +-- Inhibits: Vitamin K Epoxide Reductase
+      |
+      +-- Interacts With:
+      |   * Aspirin --[INCREASES]--> Bleeding Risk
+      |   * Clo...
+      [5] (score: 0.5404) DRUG INTERACTION PATHWAY DIAGRAM
+    
+    Central: Warfarin (Anticoagulant)
+      |
+      +-- Inhibits: Vitamin K Epoxide Reductase
+      |
+      +-- Interacts With:
+      |   * Aspirin --[INCREASES]--> Bleeding Risk
+      |   * Clo...
+    
+
+GRAPH RAG (Multi-hop)
+----------------------------------------
+  Confidence: 0.6200
+  Triples Retrieved: 15
+  Matching Entities: ['warfarin_therapy', '_warfarin_levels_', 'warfarin', 'gastrointestinal_side_effects', 'warfarin_sodium']
+  Execution Time: 0.0056s
+  Answer:
+  **Answer:**
+- warfarin can cause rash as a side effect.
+- warfarin can cause nausea as a side effect.
+- warfarin can cause headache as a side effect.
+- warfarin can cause dizziness as a side effect.
+- warfarin can cause bleeding as a side effect.
+
+**Reasoning Path:**
+  Path 1: warfarin →[INTERACTS_WITH]→ aspirin
+  Path 2: warfarin →[INTERACTS_WITH]→ aspirin
+  Path 3: warfarin →[INTERACTS_WITH]→ aspirin
+  Path 4: warfarin →[INTERACTS_WITH]→ Aspirin
+  Path 5: warfarin →[INTERACTS_WITH]→ metoprolol
+
+**Supporting Evidence:**
+- Evidence: "WARFARIN SODIUM is metabolized primarily by CYP2C9..."
+- Evidence: "WARFARIN SODIUM - FDA DRUG FACT SHEET
+ction site
+- Allergic reactions (rash, urticaria)
+- Dizziness
+- nausea
+Less common but serious:
+- Purple toe syn..."
+- Evidence: "WARFARIN SODIUM - FDA DRUG FACT SHEET
+ction site
+- Allergic reactions (rash, urticaria)
+- Dizziness
+- nausea
+Less common but serious:
+- Purple toe syn..."
+
+*Source: Multi-hop traversal of 20 connected triples across 31 reasoning paths in the knowledge graph.*
+  Reasoning:
+    Graph RAG Multi-Hop Reasoning
+    Query: What are the side effects of warfarin?
+    Query entities found: warfarin
+    Matched graph entities: warfarin_therapy, _warfarin_levels_, warfarin, gastrointestinal_side_effects, warfarin_sodium
+    Paths found: 31
+    Triples retrieved: 23
+    
+    Reasoning Path 1:
+      warfarin --[INTERACTS_WITH]--> aspirin (confidence: 0.60)
+    
+    Reasoning Path 2:
+      warfarin --[INTERACTS_WITH]--> aspirin (confidence: 0.60)
+    
+    Reasoning Path 3:
+      warfarin --[INTERACTS_WITH]--> aspirin (confidence: 0.60)
+    
+    Reasoning Path 4:
+      warfarin --[INTERACTS_WITH]--> Aspirin (confidence: 0.60)
+    
+    Reasoning Path 5:
+      warfarin --[INTERACTS_WITH]--> metoprolol (confidence: 0.60)
+    
+
+COMPARISON SUMMARY
+----------------------------------------
+  Vector RAG retrieved 5 text chunks
+  Graph RAG retrieved 15 triples from 5 chunks
+  Graph RAG enabled multi-hop reasoning across disconnected documents

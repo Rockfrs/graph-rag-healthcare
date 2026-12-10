@@ -1,0 +1,108 @@
+======================================================================
+Q&A COMPARISON REPORT: Vector RAG vs Graph RAG
+Query: What genes are associated with type 2 diabetes?
+Timestamp: 2026-12-10T15:38:46.232067
+======================================================================
+
+VECTOR-ONLY RAG
+----------------------------------------
+  Confidence: 0.8250
+  Chunks Retrieved: 5
+  Execution Time: 0.0482s
+  Answer:
+  Based on vector similarity search (TF-IDF + FAISS):
+
+- new_genetic_study —[associated with]→ type_2_diabetes
+- genetic_variants —[associated with]→ type_2_diabetes
+- new_genetic_variants —[associated with]→ type_2_diabetes
+- type_2_diabetes —[associated with]→ kcnj11
+- kcnj11 —[associated with]→ type_2_diabetes
+  Reasoning:
+    Vector Search (TF-IDF + FAISS)
+    Query: What genes are associated with type 2 diabetes?
+    Chunks retrieved: 15
+    
+      [1] (score: 0.7008) Medical News: New Genetic Study Identifies 127 Genetic Variants Associated with Type 2 Diabetes
+    
+    BOSTON, MA — November 2024 — An international consortium of researchers has identified
+    127 new genetic ...
+      [2] (score: 0.6259) PHASE III CLINICAL TRIAL REPORT: CARDIOGUARD
+    2 Diabetes. N Engl J Med. 2015;373(22):2117-2129. 2. Neal B, et al. Canagliflozin and Cardiovascular and Renal Outcomes
+    in Type 2 Diabetes. N Engl J Med. 2...
+      [3] (score: 0.6175) TYPE 2 DIABETES MELLITUS - WHO DISEASE FACT SHEET
+    hy weight
+    - Engage in regular physical activity (150+ minutes/week)
+    - Eat a healthy diet (low in processed foods, high in fiber)
+    - Avoid tobacco use
+    -...
+      [4] (score: 0.4537) Conclusions:
+    CardioGuard, a novel dual-action ARB/SGLT2 inhibitor, significantly
+    reduced the risk of major cardiovascular events in patients with
+    type 2 diabetes and high cardiovascular risk. These fi...
+      [5] (score: 0.3871) PHASE III CLINICAL TRIAL REPORT: CARDIOGUARD
+    2 Diabetes. N Engl J Med. 2015;373(22):2117-2129. 2. Neal B, et al. Canagliflozin and Cardiovascular and Renal Outcomes
+    in Type 2 Diabetes. N Engl J Med. 2...
+    
+
+GRAPH RAG (Multi-hop)
+----------------------------------------
+  Confidence: 0.6000
+  Triples Retrieved: 15
+  Matching Entities: ['diabetes', 'type_2_diabetes', 'diabetes_therapy']
+  Execution Time: 0.0060s
+  Answer:
+  **Answer:**
+- Type 2 Diabetes is associated with KCNJ11.
+- Type 2 Diabetes is associated with TCF7L2.
+- Type 2 Diabetes is associated with SLC30A8.
+- Type 2 Diabetes is associated with New Genetic Study.
+- Type 2 Diabetes is associated with Genetic variants.
+
+**Reasoning Path:**
+  Path 1: Diabetes →[ASSOCIATED_WITH]→ Genetic screening
+  Path 2: Diabetes →[ASSOCIATED_WITH]→ New Genetic Study
+  Path 3: Diabetes →[ASSOCIATED_WITH]→ Genetic variants
+  Path 4: Diabetes →[ASSOCIATED_WITH]→ new genetic variants
+  Path 5: Diabetes →[ASSOCIATED_WITH]→ KCNJ11
+
+**Supporting Evidence:**
+- Evidence: "Key findings include:
+- 127 novel genetic loci associated with type 2 diabetes (P < 5 × 10^-8)
+- The TCF7L2 gene variant increases diabetes risk by 1...."
+- Evidence: "Key findings include:
+- 127 novel genetic loci associated with type 2 diabetes (P < 5 × 10^-8)
+- The TCF7L2 gene variant increases diabetes risk by 1...."
+- Evidence: "Key findings include:
+- 127 novel genetic loci associated with type 2 diabetes (P < 5 × 10^-8)
+- The TCF7L2 gene variant increases diabetes risk by 1...."
+
+*Source: Multi-hop traversal of 20 connected triples across 22 reasoning paths in the knowledge graph.*
+  Reasoning:
+    Graph RAG Multi-Hop Reasoning
+    Query: What genes are associated with type 2 diabetes?
+    Query entities found: diabetes, type_2_diabetes, genes
+    Matched graph entities: diabetes, type_2_diabetes, diabetes_therapy
+    Paths found: 22
+    Triples retrieved: 22
+    
+    Reasoning Path 1:
+      Diabetes --[ASSOCIATED_WITH]--> Genetic screening (confidence: 0.60)
+    
+    Reasoning Path 2:
+      Diabetes --[ASSOCIATED_WITH]--> New Genetic Study (confidence: 0.60)
+    
+    Reasoning Path 3:
+      Diabetes --[ASSOCIATED_WITH]--> Genetic variants (confidence: 0.60)
+    
+    Reasoning Path 4:
+      Diabetes --[ASSOCIATED_WITH]--> new genetic variants (confidence: 0.60)
+    
+    Reasoning Path 5:
+      Diabetes --[ASSOCIATED_WITH]--> KCNJ11 (confidence: 0.60)
+    
+
+COMPARISON SUMMARY
+----------------------------------------
+  Vector RAG retrieved 5 text chunks
+  Graph RAG retrieved 15 triples from 5 chunks
+  Graph RAG enabled multi-hop reasoning across disconnected documents

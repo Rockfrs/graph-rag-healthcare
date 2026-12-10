@@ -610,14 +610,14 @@ def get_llm_backend(preferred: str = None) -> LLMBackend:
         if backend.is_available():
             logger.info(f"Using {backend.name}")
             return backend
-        logger.warning("OpenAI backend not available, falling back")
+        logger.info("OpenAI backend not available, falling back to RuleBasedBackend")
 
     if preferred == "ollama":
         backend = OllamaBackend()
         if backend.is_available():
             logger.info(f"Using {backend.name}")
             return backend
-        logger.warning("Ollama backend not available, falling back")
+        logger.info("Ollama backend not available, falling back to RuleBasedBackend")
 
     # Always fall back to rule-based
     backend = RuleBasedBackend()
