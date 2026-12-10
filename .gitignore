@@ -72,6 +72,7 @@ data/processed/*.index
 data/processed/*.csv
 data/processed/*.json
 data/processed/*.txt
+data/processed/qa_reports/
 data/processed/vector_store/
 data/processed/faiss_index/
 data/processed/chroma_db/
