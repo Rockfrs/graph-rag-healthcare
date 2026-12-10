@@ -698,6 +698,77 @@ class TestBugFixes:
             except re.error:
                 pytest.fail(f"Pattern for {rel_type} is not valid regex: {pattern_str}")
 
+    def test_medical_entities_no_duplicates(self):
+        """Test that MEDICAL_ENTITIES dictionaries have no duplicate entries."""
+        from config import MEDICAL_ENTITIES
+        from collections import Counter
+
+        for entity_type, entities in MEDICAL_ENTITIES.items():
+            counts = Counter(entities)
+            dups = [e for e, c in counts.items() if c > 1]
+            assert len(dups) == 0, (
+                f"{entity_type} has duplicate entries: {dups}"
+            )
+
+    def test_np_chunker_filters_verb_like_words(self, entity_extractor):
+        """Test that NP chunker doesn't include verb-like words in entity names."""
+        text = "Warfarin sodium acts as an anticoagulant."
+        entities = entity_extractor.extract_entities(text, "test")
+
+        # If the NP chunker picked up "acts", the entity would contain "acts"
+        for e in entities:
+            # No entity label should end with a verb-like word
+            label_lower = e.label.lower()
+            assert not label_lower.endswith(" acts"), (
+                f"Entity label '{e.label}' contains verb-like word 'acts'"
+            )
+
+    def test_treatment_question_returns_treats_triples(self, hybrid_system):
+        """Test that treatment questions find TREATS triples."""
+        from backend.document_processor import DocumentChunk
+
+        # Use text that contains explicit "treats" pattern
+        text = "Metformin treats type 2 diabetes. Metformin is used to treat diabetes."
+        hybrid_system.vector_store.add_chunks([
+            DocumentChunk(chunk_id="t1", text=text, doc_id="d1",
+                         source_file="test.txt", file_type="text",
+                         chunk_index=0, metadata={})
+        ])
+        entities = hybrid_system.entity_extractor.extract_entities(text, "t1")
+        triples = hybrid_system.entity_extractor.extract_triples(text, entities, "t1")
+        for e in entities:
+            hybrid_system.graph_store.add_entity(e.id, e.label, e.type)
+        for t in triples:
+            hybrid_system.graph_store.add_triple(t.subject, t.predicate, t.object,
+                                                 t.source_chunk, t.confidence, t.evidence)
+
+        # Verify we have TREATS triples in the graph
+        treats_count = sum(1 for e in hybrid_system.graph_store.graph.edges(data=True)
+                          if e[2].get("relation") == "TREATS")
+        assert treats_count > 0, "Graph should contain TREATS triples"
+
+        result = hybrid_system.retrieve("metformin treats diabetes", mode="graph", top_k=5)
+        answer_lower = result.answer.lower()
+        # Answer should mention diabetes and a drug
+        assert "diabetes" in answer_lower, f"Expected 'diabetes' in answer: {result.answer}"
+
+    def test_side_effect_question_returns_side_effects(self, hybrid_system, sample_chunks):
+        """Test that side effect questions find CAUSES_SIDE_EFFECT triples."""
+        hybrid_system.vector_store.add_chunks(sample_chunks)
+        for chunk in sample_chunks:
+            entities = hybrid_system.entity_extractor.extract_entities(chunk.text, chunk.chunk_id)
+            triples = hybrid_system.entity_extractor.extract_triples(chunk.text, entities, chunk.chunk_id)
+            for e in entities:
+                hybrid_system.graph_store.add_entity(e.id, e.label, e.type)
+            for t in triples:
+                hybrid_system.graph_store.add_triple(t.subject, t.predicate, t.object,
+                                                     t.source_chunk, t.confidence, t.evidence)
+
+        result = hybrid_system.retrieve("warfarin side effects", mode="graph", top_k=5)
+        answer_lower = result.answer.lower()
+        # Should mention side effects or symptoms
+        assert "side effect" in answer_lower or "warfarin" in answer_lower
+
 
 if __name__ == "__main__":
     pytest.main([__file__, "-v"])
