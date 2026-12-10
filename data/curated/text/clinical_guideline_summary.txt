@@ -1,0 +1,69 @@
+Clinical Practice Guideline Summary: Management of Type 2 Diabetes
+with Comorbid Cardiovascular Disease
+
+Source: American Diabetes Association (ADA) Standards of Care 2024
+Last Updated: October 2024
+
+KEY RECOMMENDATIONS AT A GLANCE
+
+1. Glycemic Control
+- Target HbA1c < 7% for most patients (individualized)
+- Target HbA1c < 8% for patients with history of severe hypoglycemia
+- Metformin is the preferred first-line pharmacologic agent
+- Metformin is contraindicated in patients with eGFR < 30 mL/min/1.73 m2
+- SGLT2 inhibitors are recommended for patients with T2DM and CVD
+
+2. Cardiovascular Disease Management
+- All patients should receive comprehensive cardiovascular risk management
+- Aspirin therapy for primary prevention is recommended for select
+  high-risk patients (age 50-70, high cardiovascular risk)
+- ACE inhibitors or ARBs for patients with hypertension or albuminuria
+- Statin therapy for all patients with diabetes (moderate or high intensity)
+- LDL cholesterol target: < 70 mg/dL for very high-risk patients
+
+3. Antiplatelet Therapy
+- Aspirin is recommended for secondary prevention in all patients
+  with T2DM and established CVD
+- Clopidogrel is an alternative for patients with aspirin allergy
+- Dual antiplatelet therapy (aspirin + clopidogrel) is recommended
+  after acute coronary syndrome or stent placement
+
+4. Anticoagulation for Atrial Fibrillation
+- Warfarin or direct oral anticoagulants (DOACs) for stroke prevention
+  in non-valvular atrial fibrillation
+- Warfarin dosing must be individualized based on INR monitoring
+- Target INR: 2.0-3.0 for most indications
+- CYP2C9 genotyping may help determine initial warfarin dose
+- Direct factor Xa inhibitors (e.g., rivaroxaban) as alternative to warfarin
+
+5. Specific Drug Considerations
+- SGLT2 inhibitors (empagliflozin, canagliflozin):
+  - Reduce cardiovascular death and hospitalization for heart failure
+  - Monitor for genital infections and diabetic ketoacidosis
+  
+- GLP-1 receptor agonists (liraglutide, semaglutide):
+  - Reduce cardiovascular events in patients with CVD
+  - May cause gastrointestinal side effects
+
+- Beta-blockers for hypertension in diabetes:
+  - Prefer cardioselective agents (metoprolol, atenolol)
+  - Monitor blood glucose and heart rate
+
+6. Drug Interactions to Monitor
+- Warfarin interacts with:
+  - NSAIDs (increased bleeding risk)
+  - Aspirin (increased bleeding risk)
+  - Amiodarone (increased INR)
+  - TMP-SMX (increased INR)
+  
+- Sulfonylureas interact with:
+  - Beta-blockers (mask hypoglycemia symptoms)
+  - Thiazide diuretics (reduce hypoglycemic effect)
+
+7. Monitoring Schedule
+- HbA1c: Every 3 months if not at target, every 6 months if stable
+- Lipid panel: Annually (or more frequently if not at goal)
+- Kidney function: Annually (serum creatinine, eGFR, urine albumin)
+- Dilated eye exam: Annually
+- Foot examination: At every visit
+- Blood pressure: At every visit

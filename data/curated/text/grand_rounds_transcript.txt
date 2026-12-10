@@ -1,0 +1,84 @@
+Transcript from Medical Grand Rounds: Drug-Gene Interactions in Clinical Practice
+
+Date: October 15, 2024
+Speaker: Dr. Amanda Foster, MD, PhD, Department of Clinical Pharmacology
+Topic: CYP2D6 Polymorphisms and Their Impact on Drug Metabolism
+
+---
+
+Good morning, everyone. Today we're going to discuss cytochrome P450 2D6
+polymorphisms and their clinical significance in drug metabolism.
+
+Slide 1: Introduction
+CYP2D6 is one of the most polymorphic cytochrome P450 enzymes, with over
+80 known allelic variants. The enzyme is responsible for metabolizing
+approximately 25% of all clinically used drugs, including many commonly
+prescribed medications.
+
+Slide 2: Key Drugs Metabolized by CYP2D6
+- Codeine (converted to morphine)
+- Tamoxifen (converted to endoxifen)
+- Warfarin (S-warfarin metabolism)
+- Metoprolol
+- Atomoxetine
+- Fluoxetine
+- Paroxetine
+- Risperidone
+
+Slide 3: CYP2D6 Phenotypes
+1. Poor metabolizers (PM): No functional CYP2D6 enzyme (0.5-1% of Caucasians)
+2. Intermediate metabolizers (IM): Reduced enzyme activity
+3. Extensive metabolizers (EM): Normal enzyme function (~70-80% of Caucasians)
+4. Ultra-rapid metabolizers (UM): Multiple copies of CYP2D6 gene (>20% of some populations)
+
+Slide 4: Clinical Implications
+Poor metabolizers taking codeine will not experience pain relief because
+the drug cannot be converted to morphine. These patients should be given
+alternative analgesics such as morphine or hydromorphone.
+
+Ultra-rapid metabolizers taking tamoxifen may have increased efficacy
+because the drug is converted to endoxifen more rapidly. However,
+these patients also have higher risk of endometrial cancer.
+
+Slide 5: Warfarin and CYP2D6
+Interestingly, warfarin is metabolized by both CYP2D6 and CYP2C9. The
+CYP2C9*2 and CYP2C9*3 alleles significantly affect warfarin dose
+requirements. Patients with these variants require lower doses and
+are at higher risk of bleeding complications.
+
+Genotyping for CYP2C9 variants is recommended before initiating warfarin
+therapy in some patient populations, particularly those with a family
+history of warfarin sensitivity.
+
+Slide 6: Case Study
+A 65-year-old male patient was prescribed warfarin for atrial fibrillation.
+Despite a standard starting dose of 5 mg daily, his INR exceeded 8.0
+after one week. Genetic testing revealed the patient was a CYP2C9*3/*3
+poor metabolizer. Warfarin was discontinued, and a direct oral anticoagulant
+was initiated instead.
+
+This case demonstrates the importance of pharmacogenomic testing in
+preventing adverse drug reactions.
+
+Slide 7: Future Directions
+- Implementation of pre-emptive CYP2D6 genotyping in routine clinical care
+- Development of phenotype-based dosing algorithms
+- Integration of pharmacogenomic data into electronic health records
+- Real-time clinical decision support for drug-gene interactions
+
+For example, patients with CYP2C19 loss-of-function variants should not
+receive clopidogrel as first-line therapy for acute coronary syndromes.
+Instead, prasugrel or ticagrelor should be used as alternative antiplatelet
+agents.
+
+---
+
+Questions from the audience:
+Q: What is the cost of CYP2D6 genotyping?
+A: A single test costs approximately $200-400. However, this may be cost-effective
+for patients starting drugs with narrow therapeutic windows like warfarin or codeine.
+
+Q: Should all patients be genotyped before starting these medications?
+A: Not necessarily. Genotyping is most useful for drugs with high-risk
+pharmacogenomic profiles, particularly those with significant safety concerns
+or efficacy variability.

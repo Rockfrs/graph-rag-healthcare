@@ -1,0 +1,111 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+*.egg
+dist/
+build/
+.eggs/
+develop-eggs/
+pip-wheel-metadata/
+share/python-wheels/
+
+# Virtual Environments
+venv/
+env/
+ENV/
+.env
+.venv/
+.ENV/
+
+# Testing
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.nox/
+.mypy_cache/
+.pyre/
+.pytype/
+cobertura/
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+*.py,cover
+.hypothesis/
+
+# IDE / Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.project
+.pydevproject
+*.sublime-project
+*.sublime-settings
+*.code-workspace
+.history/
+*.vs/
+.vs/
+
+# OS
+.DS_Store
+Thumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+*.tmp
+*.temp
+ehthumbs.db
+Desktop.ini
+*.lnk
+
+# Data directories (cached/binary processing artifacts)
+data/cached/
+data/processed/*.pkl
+data/processed/*.bin
+data/processed/*.index
+data/processed/*.csv
+data/processed/*.json
+data/processed/*.txt
+data/processed/vector_store/
+data/processed/faiss_index/
+data/processed/chroma_db/
+data/processed/graph_store/
+
+# Note: data/curated/ contains source dataset files and IS tracked.
+# The .pdf/.png/.txt files in data/curated/ are part of the dataset.
+# Generated output files (entities.csv, triples.csv, etc.) in data/processed/ are ignored.
+
+# Model checkpoints and caches
+checkpoints/
+model_cache/
+models/
+
+# Logs
+*.log
+logs/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Archives and backups
+*.zip
+*.tar.gz
+*.tgz
+*.tar
+
+# Generated PDFs (uncomment to exclude from git)
+# reports/*.pdf
+
+# GitHub
+.github/
+
+# Misc
+.env
+.env.local
+.env.*.local

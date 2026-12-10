@@ -1,0 +1,91 @@
+{
+  "dataset_name": "GraphRAG Healthcare Dataset",
+  "domain": "Healthcare & Clinical Trials",
+  "created_at": "2026-12-10T15:26:06.370443",
+  "total_files": 10,
+  "file_types": {
+    "long_pdf": 1,
+    "short_pdf": 2,
+    "text": 4,
+    "image": 3
+  },
+  "sources": [
+    "Simulated based on PubMed/PubMed Central articles",
+    "Simulated based on FDA drug labels",
+    "Simulated based on ClinicalTrials.gov entries",
+    "Simulated based on WHO disease fact sheets",
+    "Simulated based on medical journal publications"
+  ],
+  "files": [
+    {
+      "file": "C:\\Users\\e40052741\\Documents\\GitHub\\graph-rag-healthcare\\data\\curated\\long_pdf\\phase3_cardioguard_trial.pdf",
+      "name": "phase3_cardioguard_trial.pdf",
+      "type": "long_pdf",
+      "description": "Phase III clinical trial report for CardioGuard (CG-101)",
+      "source": "Simulated based on published clinical trial reports (JAMA, NEJM)"
+    },
+    {
+      "file": "C:\\Users\\e40052741\\Documents\\GitHub\\graph-rag-healthcare\\data\\curated\\short_pdf\\warfarin_factsheet.pdf",
+      "name": "warfarin_factsheet.pdf",
+      "type": "short_pdf",
+      "description": "FDA drug fact sheet for Warfarin Sodium",
+      "source": "Simulated based on FDA drug labels"
+    },
+    {
+      "file": "C:\\Users\\e40052741\\Documents\\GitHub\\graph-rag-healthcare\\data\\curated\\short_pdf\\type2_diabetes_factsheet.pdf",
+      "name": "type2_diabetes_factsheet.pdf",
+      "type": "short_pdf",
+      "description": "WHO disease fact sheet for Type 2 Diabetes Mellitus",
+      "source": "Simulated based on WHO disease fact sheets"
+    },
+    {
+      "file": "C:\\Users\\e40052741\\Documents\\GitHub\\graph-rag-healthcare\\data\\curated\\text\\medical_news_genetic_study.txt",
+      "name": "medical_news_genetic_study.txt",
+      "type": "text",
+      "description": "Medical news about genetic study of type 2 diabetes",
+      "source": "Simulated based on medical news and journal publications"
+    },
+    {
+      "file": "C:\\Users\\e40052741\\Documents\\GitHub\\graph-rag-healthcare\\data\\curated\\text\\fda_approves_cardioguard.txt",
+      "name": "fda_approves_cardioguard.txt",
+      "type": "text",
+      "description": "FDA approval announcement for CardioGuard",
+      "source": "Simulated based on medical news and journal publications"
+    },
+    {
+      "file": "C:\\Users\\e40052741\\Documents\\GitHub\\graph-rag-healthcare\\data\\curated\\text\\grand_rounds_transcript.txt",
+      "name": "grand_rounds_transcript.txt",
+      "type": "text",
+      "description": "Medical grand rounds transcript on CYP2D6 polymorphisms",
+      "source": "Simulated based on medical news and journal publications"
+    },
+    {
+      "file": "C:\\Users\\e40052741\\Documents\\GitHub\\graph-rag-healthcare\\data\\curated\\text\\clinical_guideline_summary.txt",
+      "name": "clinical_guideline_summary.txt",
+      "type": "text",
+      "description": "ADA Clinical Practice Guideline summary for T2DM with CVD",
+      "source": "Simulated based on medical news and journal publications"
+    },
+    {
+      "file": "C:\\Users\\e40052741\\Documents\\GitHub\\graph-rag-healthcare\\data\\curated\\images\\drug_interaction_pathway.png",
+      "name": "drug_interaction_pathway.png",
+      "type": "image",
+      "description": "Drug interaction pathway diagram showing warfarin-Aspirin-clopidogrel interactions",
+      "source": "Generated medical diagram (OCR extractable)"
+    },
+    {
+      "file": "C:\\Users\\e40052741\\Documents\\GitHub\\graph-rag-healthcare\\data\\curated\\images\\scanned_clinical_document.png",
+      "name": "scanned_clinical_document.png",
+      "type": "image",
+      "description": "Scanned clinical document with patient warfarin monitoring form and CYP2C9 genotype info",
+      "source": "Generated simulated clinical document (OCR extractable)"
+    },
+    {
+      "file": "C:\\Users\\e40052741\\Documents\\GitHub\\graph-rag-healthcare\\data\\curated\\images\\clinical_trial_flowchart.png",
+      "name": "clinical_trial_flowchart.png",
+      "type": "image",
+      "description": "Clinical trial participant flowchart for CardioGuard Phase III study",
+      "source": "Generated clinical trial flowchart (OCR extractable)"
+    }
+  ]
+}
